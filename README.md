@@ -6,7 +6,7 @@ Sitio web y sistema de citas para un policlínico ficticio en Lima: reservas en 
 
 **Tecnologías:** Node.js 24 (sin dependencias externas) · SQLite (`node:sqlite`) · HTML, CSS y JavaScript · Autenticación con scrypt y cookies HttpOnly · 13 pruebas de integración con `node:test` · Imágenes generadas con IA
 
-Proyecto de demostración de **[WebFons](https://webfons.com)**, desarrollado por **[Giomar Ramírez](https://github.com/Giomaru)**.
+Proyecto de demostración de **[WebFons](https://webfons.com)**, desarrollado por **[Giomar Ramirez](https://github.com/Giomaru)**.
 
 | Panel de administración | Vista en celular |
 |---|---|
