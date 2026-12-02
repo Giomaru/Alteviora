@@ -1,10 +1,12 @@
 # Policlínico Alteviora
 
+**Demo en vivo:** https://alteviora.giomaru.workers.dev · Panel: [/admin](https://alteviora.giomaru.workers.dev/admin) (`admin@alteviora.demo` / `Alteviora2026!`)
+
 ![Sitio web de Policlínico Alteviora](docs/web.png)
 
 Sitio web y sistema de citas para un policlínico ficticio en Lima: reservas en línea en tres pasos, consulta y reprogramación de citas, y un panel de administración para recepción.
 
-**Tecnologías:** Node.js 24 (sin dependencias externas) · SQLite (`node:sqlite`) · HTML, CSS y JavaScript · Autenticación con scrypt y cookies HttpOnly · 13 pruebas de integración con `node:test` · Imágenes generadas con IA
+**Tecnologías:** Node.js 24 (sin dependencias externas) · SQLite (`node:sqlite`) · Cloudflare Workers + Durable Objects · HTML, CSS y JavaScript · Autenticación con scrypt y cookies HttpOnly · 13 pruebas de integración con `node:test` · Imágenes generadas con IA
 
 Proyecto de demostración de **[WebFons](https://webfons.com)**, desarrollado por **[Giomar Ramirez](https://github.com/Giomaru)**.
 
@@ -40,11 +42,21 @@ Detén el servidor con `Ctrl+C`. Para desarrollo con reinicio automático: `npm 
 
 Los cambios se comparten entre las páginas usando la API del mismo servidor. El resumen administrativo se actualiza automáticamente cada 15 segundos; para otras vistas vuelve a seleccionarlas para cargar los últimos registros. Los horarios de reserva se consultan al cambiar profesional o fecha y se validan nuevamente al confirmar.
 
+## Demo en vivo (Cloudflare)
+
+La demo pública corre en **Cloudflare Workers** (plan gratuito): `npm run deploy`.
+
+- `public/` se sirve como archivos estáticos desde el CDN de Cloudflare.
+- La lógica de la clínica (esquema, datos de demo, reservas, horarios y panel) está en `core.js` y no depende de Node: la usan igual el servidor local (`server.js`, con `node:sqlite`) y el Worker (`worker/index.js`).
+- En Cloudflare la base es la SQLite propia de un **Durable Object**, una sola instancia que guarda pacientes, citas y horarios. Las reservas usan `transactionSync`, el equivalente de `BEGIN IMMEDIATE` en el servidor local.
+- Las cookies llevan `Secure` y el límite de intentos usa la IP real del visitante (`CF-Connecting-IP`).
+- Para probar la versión de Cloudflare en local: `npx wrangler dev`.
+
 ## Datos y mantenimiento
 
 Los datos persisten en `data/alteviora.sqlite` (más archivos WAL temporales). El primer inicio crea doce profesionales (dos por especialidad), tres pacientes y tres citas de muestra. Para comenzar de nuevo, detén el servidor y elimina **únicamente la carpeta `data` de este proyecto**. No hay borrado de pacientes ni de citas desde la interfaz; cancelar conserva el historial.
 
-Las sesiones administrativas duran ocho horas, usan cookies HttpOnly/SameSite y se invalidan al reiniciar. La contraseña se compara mediante scrypt; puede reemplazarse al iniciar con la variable de entorno `ADMIN_PASSWORD`. El puerto puede cambiarse con `PORT`. Por defecto el servidor escucha solo en `127.0.0.1`; para publicarlo se usa `HOST=0.0.0.0` y, detrás de un proxy, `TRUST_PROXY=1` para que el límite de intentos use la IP real del visitante. `render.yaml` despliega la demo en Render con esos valores; la base SQLite se reinicia con cada despliegue.
+Las sesiones administrativas duran ocho horas, usan cookies HttpOnly/SameSite y se invalidan al reiniciar. La contraseña se compara mediante scrypt; puede reemplazarse al iniciar con la variable de entorno `ADMIN_PASSWORD`. El puerto puede cambiarse con `PORT`. Por defecto el servidor escucha solo en `127.0.0.1`; para publicarlo se usa `HOST=0.0.0.0` y, detrás de un proxy, `TRUST_PROXY=1` para que el límite de intentos use la IP real del visitante.
 
 ## Verificación
 

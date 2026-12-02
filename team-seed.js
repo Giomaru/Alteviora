@@ -1,5 +1,20 @@
+// Transacción por defecto (node:sqlite). En Cloudflare se pasa la del Durable Object.
+function sqlTransaction(db) {
+  return (fn) => {
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      const result = fn();
+      db.exec('COMMIT');
+      return result;
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw error;
+    }
+  };
+}
+
 // Migración aditiva: conserva pacientes, citas y las ediciones de perfiles existentes.
-export function ensureCompleteTeam(db) {
+export function ensureCompleteTeam(db, transaction = sqlTransaction(db)) {
   if (!db.prepare('PRAGMA table_info(doctors)').all().some(c => c.name === 'photo')) {
     db.exec("ALTER TABLE doctors ADD COLUMN photo TEXT NOT NULL DEFAULT ''");
   }
@@ -20,16 +35,13 @@ export function ensureCompleteTeam(db) {
   const find = db.prepare('SELECT id FROM doctors WHERE photo=? OR name=? LIMIT 1');
   const insert = db.prepare('INSERT INTO doctors(name,specialty,initials,bio,price,photo) VALUES(?,?,?,?,?,?)');
   const attach = db.prepare("UPDATE doctors SET photo=? WHERE id=? AND photo=''");
-  db.exec('BEGIN IMMEDIATE');
-  try {
+  transaction(() => {
     for (const person of team) {
       const existing = find.get(person[5], person[0]);
       if (existing) attach.run(person[5], existing.id);
       else insert.run(...person);
     }
-    db.exec('COMMIT');
-  } catch (error) {
-    db.exec('ROLLBACK');
-    throw error;
-  }
+  });
 }
+
+export { sqlTransaction };

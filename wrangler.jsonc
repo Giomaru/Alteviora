@@ -1,0 +1,19 @@
+// Demo en vivo en Cloudflare Workers (plan gratuito).
+// public/ se sirve como estático; /api/* pasa por el Worker y su Durable Object,
+// que guarda la base SQLite de la clínica.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "alteviora",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "CLINICA", "class_name": "Clinica" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Clinica"] }]
+}
