@@ -1,0 +1,75 @@
+{
+  "tool": "ImageGen integrado",
+  "images": [
+    {
+      "name": "valeria-mendoza",
+      "prompt": "Use case: photorealistic-natural. Original editorial portrait photograph for the fictional Peruvian outpatient clinic Policlínico Alteviora website. One fictional person only, not a real public figure. Warm natural window daylight from camera left, understated cream and sage green clinic interior softly blurred, small plant in background. Premium authentic healthcare photography, natural skin texture, no beauty retouching, approachable gentle smile, direct gaze. Vertical 4:5 composition, head and upper torso, centered with ample headroom, face fully visible and not cropped, shoulders visible, camera at eye level, 85mm portrait lens look. No text, logos, badge lettering, watermarks or collage. White coat over muted sage scrubs unless otherwise specified. Subject: Latina Peruvian woman physician age 38, warm medium skin, shoulder-length dark brown wavy hair tucked behind one ear, dark brown eyes, no glasses, simple small earrings, stethoscope. General practitioner.",
+      "output": "public/assets/valeria-mendoza.webp"
+    },
+    {
+      "name": "gabriel-rios",
+      "prompt": "Use case: photorealistic-natural. Original editorial portrait photograph for the fictional Peruvian outpatient clinic Policlínico Alteviora website. One fictional person only, not a real public figure. Warm natural window daylight from camera left, understated cream and sage green clinic interior softly blurred, small plant in background. Premium authentic healthcare photography, natural skin texture, no beauty retouching, approachable gentle smile, direct gaze. Vertical 4:5 composition, head and upper torso, centered with ample headroom, face fully visible and not cropped, shoulders visible, camera at eye level, 85mm portrait lens look. No text, logos, badge lettering, watermarks or collage. White coat over muted sage scrubs unless otherwise specified. Subject: Latino Peruvian male cardiologist age 46, warm tan skin, short dark hair with slight gray at temples, neatly trimmed short beard, dark brown eyes, stethoscope around neck. Relaxed upright posture.",
+      "output": "public/assets/gabriel-rios.webp"
+    },
+    {
+      "name": "lucia-salazar",
+      "prompt": "Use case: photorealistic-natural. Original editorial portrait photograph for the fictional Peruvian outpatient clinic Policlínico Alteviora website. One fictional person only, not a real public figure. Warm natural window daylight from camera left, understated cream and sage green clinic interior softly blurred, small plant in background. Premium authentic healthcare photography, natural skin texture, no beauty retouching, approachable gentle smile, direct gaze. Vertical 4:5 composition, head and upper torso, centered with ample headroom, face fully visible and not cropped, shoulders visible, camera at eye level, 85mm portrait lens look. No text, logos, badge lettering, watermarks or collage. White coat over muted sage scrubs unless otherwise specified. Subject: Latina Peruvian female pediatrician age 35, medium warm brown skin, long straight black hair pulled into low ponytail, brown eyes, round face, no glasses, stethoscope around neck. Welcoming gentle expression.",
+      "output": "public/assets/lucia-salazar.webp"
+    },
+    {
+      "name": "camila-torres",
+      "prompt": "Use case: photorealistic-natural. Original editorial portrait photograph for the fictional Peruvian outpatient clinic Policlínico Alteviora website. One fictional person only, not a real public figure. Warm natural window daylight from camera left, understated cream and sage green clinic interior softly blurred, small plant in background. Premium authentic healthcare photography, natural skin texture, no beauty retouching, approachable gentle smile, direct gaze. Vertical 4:5 composition, head and upper torso, centered with ample headroom, face fully visible and not cropped, shoulders visible, camera at eye level, 85mm portrait lens look. No text, logos, badge lettering, watermarks or collage. White coat over muted sage scrubs unless otherwise specified. Subject: Latina Peruvian female gynecologist age 43, light olive skin, dark brown hair in neat chin-length bob, dark eyes, thin subtle tortoiseshell glasses, no stethoscope, calm confident smile.",
+      "output": "public/assets/camila-torres.webp"
+    },
+    {
+      "name": "andres-vega",
+      "prompt": "Use case: photorealistic-natural. Original editorial portrait photograph for the fictional Peruvian outpatient clinic Policlínico Alteviora website. One fictional person only, not a real public figure. Warm natural window daylight from camera left, understated cream and sage green clinic interior softly blurred, small plant in background. Premium authentic healthcare photography, natural skin texture, no beauty retouching, approachable gentle smile, direct gaze. Vertical 4:5 composition, head and upper torso, centered with ample headroom, face fully visible and not cropped, shoulders visible, camera at eye level, 85mm portrait lens look. No text, logos, badge lettering, watermarks or collage. White coat over muted sage scrubs unless otherwise specified. Subject: Latino Peruvian male dermatologist age 39, medium olive skin, short black wavy hair, clean shaven, brown eyes, no glasses or stethoscope, approachable expression.",
+      "output": "public/assets/andres-vega.webp"
+    },
+    {
+      "name": "elena-paredes",
+      "prompt": "Use case: photorealistic-natural. Original editorial portrait photograph for the fictional Peruvian outpatient clinic Policlínico Alteviora website. One fictional person only, not a real public figure. Warm natural window daylight from camera left, understated cream and sage green clinic interior softly blurred, small plant in background. Premium authentic healthcare photography, natural skin texture, no beauty retouching, approachable gentle smile, direct gaze. Vertical 4:5 composition, head and upper torso, centered with ample headroom, face fully visible and not cropped, shoulders visible, camera at eye level, 85mm portrait lens look. No text, logos, badge lettering, watermarks or collage. White coat over muted sage scrubs unless otherwise specified. Subject: Latina Peruvian female nutritionist age 34, medium brown skin, dark curly hair tied back with a few soft curls near cheeks, dark brown eyes, no stethoscope. Cream medical jacket over a sage green blouse.",
+      "output": "public/assets/elena-paredes.webp"
+    },
+    {
+      "name": "recepcion",
+      "prompt": "Use case: photorealistic-natural. Asset: wide architectural editorial photograph for fictional Policlínico Alteviora. A beautifully welcoming realistic medium-size Peruvian outpatient clinic reception and waiting area, warm ivory walls, sage green upholstered chairs, light oak curved reception desk, travertine detail, leafy indoor plants, large windows on the left with soft morning daylight, tidy magazine table, subtle archway leading to consulting rooms. No people. Upscale but attainable everyday clinic, comfortable and calm, not a hotel or luxury spa. Landscape 3:2 composition with usable detail across the full frame, shot at eye level 28mm architecture lens, accurate straight lines. No text, no signage, no lettering, no logo, no watermarks. Restrained sage, oak and cream palette matching human-centered healthcare editorial photography.",
+      "output": "public/assets/recepcion.webp"
+    },
+    {
+      "name": "consultorio",
+      "prompt": "Use case: photorealistic-natural. Asset: landscape architectural editorial image of a consulting room for fictional Policlínico Alteviora. A realistic modern comfortable outpatient medical examination room, cream walls, muted sage green cabinetry, light oak physician desk with closed laptop, two upholstered visitor chairs, discreet examination couch with fresh white paper at back, a stethoscope on desk, handwashing sink and small plant. Empty room, no people. Large side window with soft warm daylight, natural materials, clean professional atmosphere. Premium authentic architecture photograph, eye-level camera, straight verticals, 3:2 landscape composition. No lettering, readable documents, logos, signs, watermarks or collage. Design visually consistent with a cream, sage green and pale oak outpatient clinic reception.",
+      "output": "public/assets/consultorio.webp"
+    },
+    {
+      "name": "mateo-caceres",
+      "prompt": "Use case: photorealistic-natural. Original editorial portrait photograph for fictional Peruvian outpatient clinic Policlínico Alteviora website. One fictional person only, not a real public figure. Warm natural window daylight from camera left, understated cream and sage green clinic interior softly blurred, small plant in background. Premium authentic healthcare photography, natural skin texture, no beauty retouching, approachable gentle smile, direct gaze. Vertical 4:5 composition, head and upper torso, centered with ample headroom, face fully visible and not cropped, shoulders visible, camera at eye level, 85mm portrait lens look. No text, logos, badge lettering, watermarks or collage. White coat over muted sage scrubs unless otherwise specified. Subject: Latino Peruvian male general physician age 37, warm medium brown skin, short straight black hair, clean shaven, brown eyes, thin rectangular metal glasses, stethoscope around neck.",
+      "output": "public/assets/mateo-caceres.webp"
+    },
+    {
+      "name": "isabel-fuentes",
+      "prompt": "Use case: photorealistic-natural. Original editorial portrait photograph for fictional Peruvian outpatient clinic Policlínico Alteviora website. One fictional person only, not a real public figure. Warm natural window daylight from camera left, understated cream and sage green clinic interior softly blurred, small plant in background. Premium authentic healthcare photography, natural skin texture, no beauty retouching, approachable gentle smile, direct gaze. Vertical 4:5 composition, head and upper torso, centered with ample headroom, face fully visible and not cropped, shoulders visible, camera at eye level, 85mm portrait lens look. No text, logos, badge lettering, watermarks or collage. White coat over muted sage scrubs unless otherwise specified. Subject: Latina Peruvian female cardiologist age 48, light olive skin, shoulder-length dark brown hair with a few silver strands, dark eyes, no glasses, stethoscope around neck, calm warm confident expression.",
+      "output": "public/assets/isabel-fuentes.webp"
+    },
+    {
+      "name": "diego-navarro",
+      "prompt": "Use case: photorealistic-natural. Original editorial portrait photograph for fictional Peruvian outpatient clinic Policlínico Alteviora website. One fictional person only, not a real public figure. Warm natural window daylight from camera left, understated cream and sage green clinic interior softly blurred, small plant in background. Premium authentic healthcare photography, natural skin texture, no beauty retouching, approachable gentle smile, direct gaze. Vertical 4:5 composition, head and upper torso, centered with ample headroom, face fully visible and not cropped, shoulders visible, camera at eye level, 85mm portrait lens look. No text, logos, badge lettering, watermarks or collage. White coat over muted sage scrubs unless otherwise specified. Subject: Latino Peruvian male pediatrician age 41, medium tan skin, close-cropped curly dark hair, short mustache and neatly trimmed beard, brown eyes, no glasses, stethoscope around neck, warm gentle smile.",
+      "output": "public/assets/diego-navarro.webp"
+    },
+    {
+      "name": "renata-ponce",
+      "prompt": "Use case: photorealistic-natural. Original editorial portrait photograph for fictional Peruvian outpatient clinic Policlínico Alteviora website. One fictional person only, not a real public figure. Warm natural window daylight from camera left, understated cream and sage green clinic interior softly blurred, small plant in background. Premium authentic healthcare photography, natural skin texture, no beauty retouching, approachable gentle smile, direct gaze. Vertical 4:5 composition, head and upper torso, centered with ample headroom, face fully visible and not cropped, shoulders visible, camera at eye level, 85mm portrait lens look. No text, logos, badge lettering, watermarks or collage. White coat over muted sage scrubs unless otherwise specified. Subject: Latina Peruvian female gynecologist age 36, medium warm brown skin, straight dark hair neatly pulled into low bun, oval face, brown eyes, no glasses or stethoscope, small stud earrings.",
+      "output": "public/assets/renata-ponce.webp"
+    },
+    {
+      "name": "paula-aguilar",
+      "prompt": "Use case: photorealistic-natural. Original editorial portrait photograph for fictional Peruvian outpatient clinic Policlínico Alteviora website. One fictional person only, not a real public figure. Warm natural window daylight from camera left, understated cream and sage green clinic interior softly blurred, small plant in background. Premium authentic healthcare photography, natural skin texture, no beauty retouching, approachable gentle smile, direct gaze. Vertical 4:5 composition, head and upper torso, centered with ample headroom, face fully visible and not cropped, shoulders visible, camera at eye level, 85mm portrait lens look. No text, logos, badge lettering, watermarks or collage. White coat over muted sage scrubs unless otherwise specified. Subject: Latina Peruvian female dermatologist age 40, warm light brown skin, shoulder-length naturally curly dark hair, brown eyes, no glasses or stethoscope, warm confident expression.",
+      "output": "public/assets/paula-aguilar.webp"
+    },
+    {
+      "name": "sebastian-leon",
+      "prompt": "Use case: photorealistic-natural. Original editorial portrait photograph for fictional Peruvian outpatient clinic Policlínico Alteviora website. One fictional person only, not a real public figure. Warm natural window daylight from camera left, understated cream and sage green clinic interior softly blurred, small plant in background. Premium authentic healthcare photography, natural skin texture, no beauty retouching, approachable gentle smile, direct gaze. Vertical 4:5 composition, head and upper torso, centered with ample headroom, face fully visible and not cropped, shoulders visible, camera at eye level, 85mm portrait lens look. No text, logos, badge lettering, watermarks or collage. White coat over muted sage scrubs unless otherwise specified. Subject: Latino Peruvian male nutritionist age 35, warm tan skin, short side-parted dark brown hair, light neat stubble, dark eyes, no glasses or stethoscope. Cream medical jacket over a sage green polo shirt.",
+      "output": "public/assets/sebastian-leon.webp"
+    }
+  ]
+}
