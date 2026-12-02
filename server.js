@@ -1,11 +1,17 @@
 import http from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, readFileSync, existsSync } from 'node:fs';
-import { resolve, extname } from 'node:path';
+import { resolve, extname, sep } from 'node:path';
 import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { ensureCompleteTeam } from './team-seed.js';
 import { isValidDni } from './public/validation.js';
 const PORT = Number(process.env.PORT || 3000);
+// En local escucha solo en este equipo; al publicarla se usa HOST=0.0.0.0.
+const HOST = process.env.HOST || '127.0.0.1';
+// Detrás de un proxy (Render, etc.) la IP real del visitante llega en X-Forwarded-For.
+const TRUST_PROXY = process.env.TRUST_PROXY === '1';
+const clientIp=req=>(TRUST_PROXY&&String(req.headers['x-forwarded-for']||'').split(',')[0].trim())||req.socket.remoteAddress;
+const sameOrigin=req=>[`http://${req.headers.host}`,`https://${req.headers.host}`].includes(req.headers.origin);
 mkdirSync('data', {recursive:true});
 const db = new DatabaseSync(process.env.DB_PATH || 'data/alteviora.sqlite');
 db.exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;
@@ -36,10 +42,10 @@ const attempts=new Map();
 const server=http.createServer(async(req,res)=>{const url=new URL(req.url,'http://localhost');const path=url.pathname;res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','same-origin');res.setHeader('Cache-Control','no-cache');
 const json=(data,status=200)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(data));};
 try {if(path.startsWith('/api/')){
-if(req.method!=='GET'&&req.headers.origin&&req.headers.origin!==`http://${req.headers.host}`)fail('Origen no permitido.',403);
+if(req.method!=='GET'&&req.headers.origin&&!sameOrigin(req))fail('Origen no permitido.',403);
 const sid=(req.headers.cookie||'').match(/alteviora=([a-f0-9]+)/)?.[1];const admin=sid&&sessions.get(sid)>Date.now();
 if(path.startsWith('/api/admin/')&&!admin)fail('Inicia sesión para continuar.',401);
-if(path==='/api/login'&&req.method==='POST'){const key=req.socket.remoteAddress;const a=attempts.get(key)||{n:0,since:Date.now()};if(Date.now()-a.since>600000){a.n=0;a.since=Date.now();}a.n++;attempts.set(key,a);if(a.n>15)fail('Demasiados intentos. Espera 10 minutos.',429);const b=await body(req);if(b.email!=='admin@alteviora.demo'||!timingSafeEqual(scryptSync(String(b.password||''),salt,64),password))fail('Correo o contraseña incorrectos.',401);const token=randomBytes(32).toString('hex');sessions.set(token,Date.now()+8*3600000);res.setHeader('Set-Cookie',`alteviora=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800`);return json({ok:true});}
+if(path==='/api/login'&&req.method==='POST'){const key=clientIp(req);const a=attempts.get(key)||{n:0,since:Date.now()};if(Date.now()-a.since>600000){a.n=0;a.since=Date.now();}a.n++;attempts.set(key,a);if(a.n>15)fail('Demasiados intentos. Espera 10 minutos.',429);const b=await body(req);if(b.email!=='admin@alteviora.demo'||!timingSafeEqual(scryptSync(String(b.password||''),salt,64),password))fail('Correo o contraseña incorrectos.',401);const token=randomBytes(32).toString('hex');sessions.set(token,Date.now()+8*3600000);res.setHeader('Set-Cookie',`alteviora=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800`);return json({ok:true});}
 if(path==='/api/logout'&&req.method==='POST'){sessions.delete(sid);res.setHeader('Set-Cookie','alteviora=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0');return json({ok:true});}
 if(path==='/api/session')return json({admin:!!admin});
 if(path==='/api/doctors')return json(db.prepare('SELECT * FROM doctors WHERE active=1').all());
@@ -58,6 +64,6 @@ if(path==='/api/admin/doctor'&&req.method==='POST'){const b=await body(req);if(c
 if(path==='/api/admin/availability'&&req.method==='POST'){const b=await body(req);validDate(b.date);if(!db.prepare('SELECT id FROM doctors WHERE id=?').get(Number(b.doctor_id)))fail('Profesional no válido.');if(!/^([01]\d|2[0-3]):[03]0$/.test(b.start)||!/^([01]\d|2[0-3]):[03]0$/.test(b.end)||b.start>=b.end)fail('Usa un rango válido en intervalos de 30 minutos.');const count=db.prepare("SELECT count(*) n FROM appointments WHERE doctor_id=? AND date=? AND status='Confirmada' AND (?=1 OR time<? OR time>=?)").get(Number(b.doctor_id),b.date,b.closed?1:0,b.start,b.end).n;if(count)fail('Hay citas confirmadas en el horario que intentas cerrar. Reprográmalas primero.',409);db.prepare('INSERT INTO availability(doctor_id,date,closed,start,end) VALUES(?,?,?,?,?) ON CONFLICT(doctor_id,date) DO UPDATE SET closed=excluded.closed,start=excluded.start,end=excluded.end').run(Number(b.doctor_id),b.date,b.closed?1:0,b.start,b.end);return json({ok:true});}
 return json({error:'Ruta no encontrada.'},404);
 }
-const target=path==='/admin'||path==='/admin/'?'admin.html':path==='/'?'index.html':decodeURIComponent(path).replace(/^\//,'');const file=resolve('public',target);if(!file.startsWith(resolve('public')+'\\')||!existsSync(file)){res.writeHead(404);return res.end('Página no encontrada');}const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg'};res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream'});res.end(readFileSync(file));
+const target=path==='/admin'||path==='/admin/'?'admin.html':path==='/'?'index.html':decodeURIComponent(path).replace(/^\//,'');const file=resolve('public',target);if(!file.startsWith(resolve('public')+sep)||!existsSync(file)){res.writeHead(404);return res.end('Página no encontrada');}const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg'};res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream'});res.end(readFileSync(file));
 }catch(e){json({error:e.code==='SQLITE_CONSTRAINT_UNIQUE'?'El horario o registro ya existe.':e.status?e.message:'No pudimos procesar la solicitud.'},e.status||500);}});
-server.listen(PORT,'127.0.0.1',()=>console.log(`Policlínico Alteviora · http://localhost:${PORT}`));
+server.listen(PORT,HOST,()=>console.log(`Policlínico Alteviora · http://localhost:${PORT}`));

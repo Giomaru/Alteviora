@@ -44,7 +44,7 @@ Los cambios se comparten entre las páginas usando la API del mismo servidor. El
 
 Los datos persisten en `data/alteviora.sqlite` (más archivos WAL temporales). El primer inicio crea doce profesionales (dos por especialidad), tres pacientes y tres citas de muestra. Para comenzar de nuevo, detén el servidor y elimina **únicamente la carpeta `data` de este proyecto**. No hay borrado de pacientes ni de citas desde la interfaz; cancelar conserva el historial.
 
-Las sesiones administrativas duran ocho horas, usan cookies HttpOnly/SameSite y se invalidan al reiniciar. La contraseña se compara mediante scrypt; puede reemplazarse al iniciar con la variable de entorno `ADMIN_PASSWORD`. El puerto puede cambiarse con `PORT`. El servidor escucha solo en `127.0.0.1`.
+Las sesiones administrativas duran ocho horas, usan cookies HttpOnly/SameSite y se invalidan al reiniciar. La contraseña se compara mediante scrypt; puede reemplazarse al iniciar con la variable de entorno `ADMIN_PASSWORD`. El puerto puede cambiarse con `PORT`. Por defecto el servidor escucha solo en `127.0.0.1`; para publicarlo se usa `HOST=0.0.0.0` y, detrás de un proxy, `TRUST_PROXY=1` para que el límite de intentos use la IP real del visitante. `render.yaml` despliega la demo en Render con esos valores; la base SQLite se reinicia con cada despliegue.
 
 ## Verificación
 
